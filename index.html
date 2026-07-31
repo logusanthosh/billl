@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Tuition Bill Generator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#eef2f7;
+padding:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:#fff;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+color:#0b4ea2;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-bottom:5px;
+}
+
+input{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.buttons{
+margin-top:20px;
+display:flex;
+gap:10px;
+}
+
+button{
+flex:1;
+padding:12px;
+font-size:16px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+color:white;
+}
+
+.generate{
+background:#0b4ea2;
+}
+
+.print{
+background:#16a34a;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.bill{
+margin-top:30px;
+display:none;
+border:2px solid #333;
+padding:20px;
+}
+
+.bill h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th,table td{
+border:1px solid #444;
+padding:10px;
+text-align:left;
+}
+
+.total{
+font-size:20px;
+font-weight:bold;
+text-align:right;
+margin-top:20px;
+}
+
+.footer{
+text-align:center;
+margin-top:30px;
+font-size:14px;
+}
+
+@media print{
+body{
+background:white;
+padding:0;
+}
+.container{
+box-shadow:none;
+}
+.buttons{
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Sacred Heart College of Arts & Science </h1>
+
+<div class="grid">
+
+<div>
+<label>Bill No</label>
+<input type="text" id="billNo" readonly>
+</div>
+
+<div>
+<label>Date</label>
+<input type="date" id="date">
+</div>
+
+<div>
+<label>Student Name</label>
+<input type="text" id="name">
+</div>
+
+<div>
+<label>Roll Number</label>
+<input type="text" id="roll">
+</div>
+
+<div>
+<label>Course</label>
+<input type="text" id="course">
+</div>
+
+<div>
+<label>Semester</label>
+<input type="text" id="semester">
+</div>
+
+<div>
+<label>Tuition Fee ₹</label>
+<input type="number" id="tuition" value="0">
+</div>
+
+<div>
+<label>Exam Fee ₹</label>
+<input type="number" id="exam" value="0">
+</div>
+
+<div>
+<label>Library Fee ₹</label>
+<input type="number" id="library" value="0">
+</div>
+
+<div>
+<label>Other Fee ₹</label>
+<input type="number" id="other" value="0">
+</div>
+
+</div>
+
+<div class="buttons">
+<button class="generate" onclick="generateBill()">Generate Bill</button>
+<button class="print" onclick="window.print()">Print Bill</button>
+</div>
+
+<div class="bill" id="bill">
+
+<h2>College Fee Receipt</h2>
+
+<p><b>Bill No:</b> <span id="bBill"></span></p>
+<p><b>Date:</b> <span id="bDate"></span></p>
+<p><b>Student:</b> <span id="bName"></span></p>
+<p><b>Roll No:</b> <span id="bRoll"></span></p>
+<p><b>Course:</b> <span id="bCourse"></span></p>
+<p><b>Semester:</b> <span id="bSemester"></span></p>
+
+<table>
+
+<tr>
+<th>Description</th>
+<th>Amount (₹)</th>
+</tr>
+
+<tr>
+<td>Tuition Fee</td>
+<td id="bTuition"></td>
+</tr>
+
+<tr>
+<td>Exam Fee</td>
+<td id="bExam"></td>
+</tr>
+
+<tr>
+<td>Library Fee</td>
+<td id="bLibrary"></td>
+</tr>
+
+<tr>
+<td>Other Fee</td>
+<td id="bOther"></td>
+</tr>
+
+</table>
+
+<div class="total">
+Total : ₹ <span id="bTotal"></span>
+</div>
+
+<div class="footer">
+Thank You<br>
+This is a Computer Generated Receipt.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("billNo").value =
+"COL"+Math.floor(Math.random()*900000+100000);
+
+document.getElementById("date").value=
+new Date().toISOString().split("T")[0];
+
+function generateBill(){
+
+let tuition=Number(document.getElementById("tuition").value);
+let exam=Number(document.getElementById("exam").value);
+let library=Number(document.getElementById("library").value);
+let other=Number(document.getElementById("other").value);
+
+let total=tuition+exam+library+other;
+
+document.getElementById("bBill").innerHTML=document.getElementById("billNo").value;
+document.getElementById("bDate").innerHTML=document.getElementById("date").value;
+document.getElementById("bName").innerHTML=document.getElementById("name").value;
+document.getElementById("bRoll").innerHTML=document.getElementById("roll").value;
+document.getElementById("bCourse").innerHTML=document.getElementById("course").value;
+document.getElementById("bSemester").innerHTML=document.getElementById("semester").value;
+
+document.getElementById("bTuition").innerHTML=tuition.toFixed(2);
+document.getElementById("bExam").innerHTML=exam.toFixed(2);
+document.getElementById("bLibrary").innerHTML=library.toFixed(2);
+document.getElementById("bOther").innerHTML=other.toFixed(2);
+document.getElementById("bTotal").innerHTML=total.toFixed(2);
+
+document.getElementById("bill").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
